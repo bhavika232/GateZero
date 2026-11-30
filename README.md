@@ -427,11 +427,3 @@ frontend/                  React dashboard (see frontend/README.md)
 5. `GET /v1/audit-events` with pagination and per-agent isolation, wired into the dashboard
 6. Threat model document
 7. MCP protocol support
-
----
-
-## Author
-
-Built by **Bhavika Khanna**, B.Tech CSE (Cybersecurity), Manipal Institute of Technology, Bengaluru.
-
-<!-- Add a LICENSE file (e.g. MIT) and link it here before publishing. -->
