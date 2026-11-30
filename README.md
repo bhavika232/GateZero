@@ -317,9 +317,6 @@ The React frontend in [`frontend/`](frontend/README.md) has five views:
 - **Tools.** The current agent's granted tools and their argument rules.
 - **Activity.** Calls sent from the current browser tab.
 
-![Console](docs/screenshots/gatezero-console.png)
-![Overview](docs/screenshots/gatezero-overview.png)
-
 > The Activity view shows this tab's session only, not the PostgreSQL audit log. Reading the
 > audit log from the dashboard requires the planned `GET /v1/audit-events` endpoint.
 >
@@ -400,7 +397,6 @@ tests/
   unit/                    No database required
   integration/             Real app + real test database
 frontend/                  React dashboard (see frontend/README.md)
-docs/screenshots/          Images used in this README
 ```
 
 ---
