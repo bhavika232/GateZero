@@ -9,8 +9,6 @@ checkpoint in that path. The agent never calls a tool directly: it asks GateZero
 authenticates it, checks its permissions, validates the request, records the decision in
 PostgreSQL, and only then runs the tool.
 
-![GateZero homepage](docs/screenshots/gatezero-home.png)
-
 > **Status: MVP in active development.** GateZero is currently a generic HTTP tool-call
 > gateway. It is **not** an MCP proxy yet; MCP support is on the roadmap. Run it on
 > localhost only until rate limiting lands (see [Known limitations](#known-limitations)).
