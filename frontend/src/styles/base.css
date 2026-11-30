@@ -1,0 +1,531 @@
+/* Tokens, resets and the pieces every screen shares.
+   Colour has one meaning everywhere: blue = in flight or neutral, green = allowed or healthy,
+   pink = blocked or broken. */
+
+:root {
+  --black: #000;
+  --ink: #eaf0f7;
+  --mute: #8a95a8;
+  --faint: #566070;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel-strong: rgba(255, 255, 255, 0.07);
+
+  --blue: #3d9bff;
+  --green: #2bf0a0;
+  --pink: #ff3d9a;
+  --blue-wash: rgba(61, 155, 255, 0.14);
+  --green-wash: rgba(43, 240, 160, 0.13);
+  --pink-wash: rgba(255, 61, 154, 0.14);
+
+  --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tone-green {
+  color: var(--green);
+}
+
+.tone-pink {
+  color: var(--pink);
+}
+
+.tone-blue {
+  color: var(--blue);
+}
+
+.tone-grey {
+  color: var(--mute);
+}
+
+/* ---- Wordmark -------------------------------------------------------------------------- */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.wordmark:hover {
+  text-decoration: none;
+}
+
+/* A small zero: an upright ring in the three signal colours. */
+.wordmark__ring {
+  width: 0.85rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(from 200deg, var(--blue), var(--pink), var(--green), var(--blue));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* ---- Buttons --------------------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.2s;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.button--primary {
+  background: var(--ink);
+  color: var(--black);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #fff;
+  box-shadow:
+    -6px 0 22px -6px var(--blue),
+    6px 0 22px -6px var(--pink);
+}
+
+.button--ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--panel);
+}
+
+.button--quiet {
+  background: var(--panel-strong);
+  color: var(--ink);
+}
+
+.button--quiet:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.button--small {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---- Tags, badges, dots ---------------------------------------------------------------- */
+
+.tag,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tag--green,
+.badge--green {
+  background: var(--green-wash);
+  color: var(--green);
+}
+
+.badge--pink {
+  background: var(--pink-wash);
+  color: var(--pink);
+}
+
+.badge--grey {
+  background: var(--panel-strong);
+  color: var(--mute);
+}
+
+.tag--dashed {
+  border: 1px dashed var(--faint);
+  color: var(--mute);
+}
+
+.dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--faint);
+  flex: none;
+}
+
+.dot--green {
+  background: var(--green);
+}
+
+.dot--pink {
+  background: var(--pink);
+}
+
+.dot--blue {
+  background: var(--blue);
+}
+
+.dot--pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.chip__label {
+  color: var(--mute);
+}
+
+.chip__value {
+  font-weight: 600;
+}
+
+/* ---- Effect components (components/bits) ----------------------------------------------- */
+
+.decrypt-scramble {
+  color: var(--blue);
+}
+
+.decrypt-rest {
+  opacity: 0;
+}
+
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+.shiny-text {
+  background: linear-gradient(100deg, var(--faint) 35%, var(--ink) 50%, var(--faint) 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3.6s linear infinite;
+}
+
+@keyframes shine {
+  from {
+    background-position: 125% 0;
+  }
+  to {
+    background-position: -125% 0;
+  }
+}
+
+.spotlight {
+  --spot: var(--blue-wash);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.spotlight--green {
+  --spot: var(--green-wash);
+}
+
+.spotlight--pink {
+  --spot: var(--pink-wash);
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.spotlight > * {
+  position: relative;
+}
+
+/* ---- Checkpoint track ------------------------------------------------------------------ */
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  gap: 1.25rem 0.375rem;
+}
+
+.track__stage > * {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--mute);
+}
+
+.track__stage > button {
+  cursor: pointer;
+}
+
+.track__bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--blue);
+  margin-bottom: 0.5rem;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.track__number {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+.track__name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.track__stage--planned .track__bar {
+  height: 0;
+  margin-top: 1px;
+  margin-bottom: calc(0.5rem + 1px);
+  border-top: 2px dashed var(--faint);
+  background: none;
+  border-radius: 0;
+}
+
+.track__stage--planned .track__name {
+  color: var(--mute);
+}
+
+.track__stage > button:hover .track__bar,
+.track__stage.is-selected .track__bar {
+  box-shadow: 0 0 14px var(--blue);
+  transform: scaleY(1.5);
+}
+
+.track__stage--planned > button:hover .track__bar,
+.track__stage--planned.is-selected .track__bar {
+  box-shadow: none;
+  border-top-color: var(--ink);
+}
+
+.track__stage.is-selected .track__number {
+  color: var(--ink);
+}
+
+.track__stage--passed .track__bar {
+  background: var(--green);
+}
+
+.track__stage--blocked .track__bar {
+  background: var(--pink);
+  box-shadow: 0 0 14px var(--pink);
+}
+
+.track__stage--failed .track__bar {
+  background: var(--ink);
+}
+
+.track__stage--unreached .track__bar {
+  background: var(--panel-strong);
+}
+
+@media (min-width: 1100px) {
+  .track {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+}
+
+/* Compact: bars only, on one line. Names move into the tooltip and the sentence above. */
+.track--compact {
+  grid-template-columns: repeat(11, 1fr);
+  gap: 0.25rem;
+}
+
+.track--compact .track__number,
+.track--compact .track__name {
+  display: none;
+}
+
+.track--compact .track__stage > * {
+  padding: 0;
+}
+
+.track--compact .track__bar {
+  height: 6px;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.track--compact .track__stage--planned .track__bar {
+  height: 0;
+  margin: 2px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dot--pulse::after,
+  .shiny-text {
+    animation: none;
+  }
+
+  .shiny-text {
+    color: var(--mute);
+    background: none;
+  }
+}
